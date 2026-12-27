@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System | Mariam Amin</title>
+  <meta name="description" content="Keeps a small book list, searches by ID, and tracks which books are issued or returned.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23211e2b'/%3E%3Ctext x='6' y='23' font-family='Arial' font-weight='bold' font-size='20' fill='%23b5a3ff'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">M.</span> MARIAM AMIN <span class="brand-dot" aria-hidden="true">●</span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#path">Career</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#projects" class="active-section" aria-current="true">Projects</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a href="../index.html#experience">Resume</a>
+      <a href="../index.html#journal">Journal</a>
+      <a href="../index.html#contact" class="nav-contact">Contact ↗</a>
+    </nav>
+  </header>
+
+  <main class="case" id="main">
+    <p><a class="text-link" href="../index.html#projects">← All projects</a></p>
+    <h1>Library Management System</h1>
+    <p>C console program with a browser demo · Completed, version 1</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#demo">Try the demo</a>
+      <a class="button secondary" href="#code">See the code</a>
+      <a class="button secondary" href="../code/library.c" download>Download library.c</a>
+    </div>
+
+    <section class="block" id="demo">
+      <h2>Try it here</h2>
+      <div class="demo">
+        <form id="bookForm" novalidate>
+          <label for="bid"><span>Book ID</span><input id="bid" name="id" inputmode="numeric"></label>
+          <label for="btitle"><span>Title</span><input id="btitle" name="title" maxlength="49" autocomplete="off"></label>
+          <button class="button primary" type="submit">Add book</button>
+        </form>
+        <p class="demo-message" id="bookMessage" role="status"></p>
+        <label for="bookSearch"><span>Search by ID or title</span><input id="bookSearch" type="search"></label>
+        <div class="table-box" tabindex="0" role="region" aria-label="Book list">
+          <table class="plain-table">
+            <thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+            <tbody id="bookRows"></tbody>
+          </table>
+        </div>
+        <p>Sample books. Your changes stay in this browser only.</p>
+      </div>
+    </section>
+    <div class="block pair">
+      <section>
+        <h2>Overview</h2>
+        <p>A menu program for a small library. Each book has an ID, a title and a status: available or issued.</p>
+      </section>
+      <section>
+        <h2>Problem</h2>
+        <p>In a small library it is hard to remember which books are out, and the same book can be promised to two people.</p>
+        <p><b>Who it is for:</b> A student or librarian looking after up to 100 books.</p>
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>Objectives and scope</h2>
+        <ul>
+          <li>Add books with a unique ID</li>
+          <li>Show and search the book list</li>
+          <li>Issue and return a book</li>
+          <li>Stop a book from being issued twice</li>
+        </ul>
+        <p><b>Scope:</b> One computer and one text file. No members, dates or fines.</p>
+      </section>
+      <section>
+        <h2>Tools</h2>
+        <p>C with a struct, an array, functions, <code>scanf</code>, <code>printf</code> and file handling. The browser demo uses HTML, CSS, JavaScript and localStorage.</p>
+        <p><b>Link to front-end work:</b> In the browser demo, each book shows only the button that makes sense: Issue or Return. The page prevents the wrong action before it happens.</p>
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>Each book is one <code>struct</code>. The value <code>issued</code> is 0 for available and 1 for issued.</li>
+          <li><code>findBook</code> returns the position of an ID, or -1 if it is missing.</li>
+          <li>Before issuing, the program checks <code>issued</code>. If it is already 1, the request is refused.</li>
+          <li>The list is saved in <code>books.txt</code> after every change.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Screenshot</h2>
+        <img src="../assets/library.png" width="800" height="560" alt="Program output: a repeated ID is refused, a book is issued once and refused the second time, then the list shows its status">
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>Main features</h2>
+        <ul>
+          <li>Add, view, search, issue and return</li>
+          <li>Clear status for every book</li>
+          <li>A message for each wrong request</li>
+          <li>A browser version with Issue and Return buttons</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Challenge and solution</h2>
+        <p>Typing letters in the menu can make a C program repeat forever, because <code>scanf</code> leaves the letters waiting. The function <code>clearLine</code> removes them, and the program asks again.</p>
+      </section>
+    </div>
+    <section class="block" id="tests">
+      <h2>Testing</h2>
+      <table>
+        <thead><tr><th scope="col">What was tried</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Add ID 1 twice</th><td data-label="Output: ">Second one is refused</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Issue book 1</th><td data-label="Output: ">“Book issued”</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Issue book 1 again</th><td data-label="Output: ">“Already issued”</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Return book 1 twice</th><td data-label="Output: ">Second return is refused</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Search ID 9</th><td data-label="Output: ">“Book not found”</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Type abc in the menu</th><td data-label="Output: ">Asks for a number</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Close and open again</th><td data-label="Output: ">Books are still there</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: issue, then return</th><td data-label="Output: ">Status and button change</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: use ID 1 again</th><td data-label="Output: ">“This ID already exists”</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: refresh the page</th><td data-label="Output: ">Books are still there</td><td data-label="Result: ">Pass</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="block pair">
+      <section>
+        <h2>Results and limitations</h2>
+        <p>The program meets all four objectives and gives a reason when it refuses a request.</p>
+        <ul>
+          <li>Does not record who has the book</li>
+          <li>Titles longer than 49 letters are shortened</li>
+          <li>A book cannot be deleted</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Lessons and next step</h2>
+        <p>A status can be stored as a simple 0 or 1. Checking it before changing it prevents wrong actions.</p>
+        <p><b>Next:</b> Save the borrower’s name and a return date.</p>
+      </section>
+    </div>
+    <section class="block" id="code">
+      <h2>Full code: library.c</h2>
+      <p>To run it, paste the code in Dev-C++, Code::Blocks or an online C compiler. In a terminal, use <code>gcc library.c -o library</code>.</p>
+      <pre class="code-box" tabindex="0" aria-label="Full code of library.c"><code>/* Library Management System
+   Stores books in an array and saves them in books.txt */
+
+#include &lt;stdio.h&gt;
+
+struct Book {
+    int id;
+    int issued;        /* 0 = available, 1 = issued */
+    char title[50];
+};
+
+struct Book books[100];
+int total = 0;
+
+/* Gives the position of a book, or -1 if the ID is not in the list */
+int findBook(int id) {
+    int i;
+    for (i = 0; i &lt; total; i++) {
+        if (books[i].id == id) return i;
+    }
+    return -1;
+}
+
+void loadFile() {
+    FILE *file = fopen("books.txt", "r");
+    if (file == NULL) return;             /* first run: no file yet */
+    while (total &lt; 100 &amp;&amp; fscanf(file, "%d %d %49[^\n]", &amp;books[total].id,
+                                 &amp;books[total].issued, books[total].title) == 3) {
+        total++;
+    }
+    fclose(file);
+}
+
+void saveFile() {
+    int i;
+    FILE *file = fopen("books.txt", "w");
+    if (file == NULL) {
+        printf("Could not save the file.\n");
+        return;
+    }
+    for (i = 0; i &lt; total; i++) {
+        fprintf(file, "%d %d %s\n", books[i].id, books[i].issued, books[i].title);
+    }
+    fclose(file);
+}
+
+/* Removes anything still waiting on the line. Returns 0 at end of input. */
+int clearLine() {
+    int c = getchar();
+    while (c != '\n' &amp;&amp; c != EOF) c = getchar();
+    return c != EOF;
+}
+
+void showBook(int i) {
+    printf("%d | %s | ", books[i].id, books[i].title);
+    if (books[i].issued == 1) printf("Issued\n");
+    else printf("Available\n");
+}
+
+int main() {
+    int choice = -1, id, i;
+    loadFile();
+
+    while (choice != 0) {
+        printf("\n--- LIBRARY ---\n");
+        printf("1 Add  2 View all  3 Search  4 Issue  5 Return  0 Exit\n");
+        printf("Choice: ");
+        if (scanf("%d", &amp;choice) != 1) {  /* letters were typed */
+            choice = -1;
+            if (clearLine() == 0) break;
+            printf("Please enter a number.\n");
+            continue;
+        }
+
+        if (choice == 2) {
+            if (total == 0) printf("No books yet.\n");
+            for (i = 0; i &lt; total; i++) showBook(i);
+        }
+        else if (choice == 1 || (choice &gt;= 3 &amp;&amp; choice &lt;= 5)) {
+            printf("Book ID: ");
+            if (scanf("%d", &amp;id) != 1) {
+                printf("The ID must be a number.\n");
+                clearLine();
+                continue;
+            }
+            i = findBook(id);
+
+            if (choice == 1) {
+                if (i != -1) printf("This ID already exists.\n");
+                else if (total == 100) printf("The list is full.\n");
+                else {
+                    printf("Title: ");
+                    /* the space before % skips the Enter key */
+                    if (scanf(" %49[^\n]", books[total].title) != 1) break;
+                    clearLine();
+                    books[total].id = id;
+                    books[total].issued = 0;
+                    total++;
+                    saveFile();
+                    printf("Book added.\n");
+                }
+            }
+            else if (i == -1) printf("Book not found.\n");
+            else if (choice == 3) showBook(i);
+            else if (choice == 4) {
+                if (books[i].issued == 1) printf("This book is already issued.\n");
+                else {
+                    books[i].issued = 1;
+                    saveFile();
+                    printf("Book issued.\n");
+                }
+            }
+            else {
+                if (books[i].issued == 0) printf("This book was not issued.\n");
+                else {
+                    books[i].issued = 0;
+                    saveFile();
+                    printf("Book returned.\n");
+                }
+            }
+        }
+        else if (choice != 0) printf("Choose a number from 0 to 5.\n");
+    }
+
+    printf("Goodbye!\n");
+    return 0;
+}
+</code></pre>
+      <details>
+        <summary>JavaScript code of the browser demo: library-demo.js</summary>
+        <pre class="code-box" tabindex="0" aria-label="Full code of library-demo.js"><code>// library-demo.js - Library system in the browser
+// Books are saved in this browser with localStorage.
+
+const bookForm = document.querySelector("#bookForm");
+const rows = document.querySelector("#bookRows");
+const searchBox = document.querySelector("#bookSearch");
+const messageBox = document.querySelector("#bookMessage");
+
+let books = [
+  { id: "1", title: "C Programming", issued: true },
+  { id: "2", title: "Web Design", issued: false }
+];
+
+// Use the saved books if this visitor has some
+try {
+  const saved = localStorage.getItem("books");
+  if (saved !== null) books = JSON.parse(saved);
+} catch (error) {
+  // Saving is blocked in this browser. The demo still works without it.
+}
+
+function save() {
+  try {
+    localStorage.setItem("books", JSON.stringify(books));
+  } catch (error) {}
+}
+
+// Draws the table again after every change
+function showBooks() {
+  const word = searchBox.value.trim().toLowerCase();
+  rows.innerHTML = "";
+
+  for (const book of books) {
+    const matches = book.id.includes(word) || book.title.toLowerCase().includes(word);
+    if (!matches) continue;
+
+    const row = rows.insertRow();
+    row.insertCell().textContent = book.id;
+    row.insertCell().textContent = book.title;
+    row.insertCell().textContent = book.issued ? "Issued" : "Available";
+
+    // An issued book can only be returned. An available book can only be issued.
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "small-button";
+    button.textContent = book.issued ? "Return" : "Issue";
+    button.setAttribute("aria-label", button.textContent + " " + book.title);
+    button.addEventListener("click", function () {
+      book.issued = !book.issued;
+      save();
+      showBooks();
+      messageBox.textContent = book.title + (book.issued ? " was issued." : " was returned.");
+    });
+    row.insertCell().append(button);
+  }
+
+  if (rows.rows.length === 0) {
+    rows.insertRow().insertCell().textContent = "No books found.";
+  }
+}
+
+bookForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const id = bookForm.elements.id.value.trim();
+  const title = bookForm.elements.title.value.trim();
+  const idUsed = books.some(function (book) { return book.id === id; });
+
+  if (!/^[0-9]+$/.test(id)) {
+    messageBox.textContent = "ID must be a number.";
+  } else if (idUsed) {
+    messageBox.textContent = "This ID already exists.";
+  } else if (title === "") {
+    messageBox.textContent = "Please enter a title.";
+  } else {
+    books.push({ id: id, title: title, issued: false });
+    save();
+    bookForm.reset();
+    searchBox.value = "";
+    showBooks();
+    messageBox.textContent = title + " was added.";
+  }
+});
+
+searchBox.addEventListener("input", showBooks);
+showBooks();
+</code></pre>
+      </details>
+    </section>
+    <div class="hero-actions">
+      <a class="button primary" href="grade-calculator.html">Next: Quiz &amp; Grade Calculator</a>
+      <a class="button secondary" href="../index.html#projects">All projects</a>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="../index.html"><span class="brand-mark">M.</span> MARIAM AMIN</a>
+    <span>© 2026 Mariam Amin · <a class="text-link" href="../index.html#projects">Projects</a> · <a class="text-link" href="../assets/Mariam-Amin-Resume.pdf">Resume</a> · <a class="text-link" href="mailto:mariamamin529@gmail.com">Email</a></span>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+  <a id="backToTop" class="back-to-top" href="#home" aria-label="Back to top" hidden>↑</a>
+  <script src="../script.js"></script>
+  <script src="../library-demo.js"></script>
+</body>
+</html>

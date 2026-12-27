@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Mariam Amin</title>
+  <!-- Styles are inside this file because it can be shown at any address. -->
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 24px; background: #101016; color: #fff; font: 18px/1.6 Verdana, sans-serif; }
+    h1 { font: 700 clamp(2rem, 7vw, 3.4rem)/1.1 Verdana, sans-serif; margin: 0 0 .4em; }
+    p { max-width: 34em; }
+    a { display: inline-block; padding: 12px 22px; border-radius: 6px; background: #b5a3ff; color: #171321; font-weight: 700; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>This page does not exist</h1>
+  <p>The link may be old or typed incorrectly. My projects, resume and contact details are on the home page.</p>
+  <p><a id="home" href="index.html">Go to the home page</a></p>
+</main>
+<script>
+  // On GitHub Pages the website lives in a folder: name.github.io/portfolio/
+  if (location.hostname.endsWith("github.io")) {
+    const folder = location.pathname.split("/")[1];
+    document.querySelector("#home").href = folder ? "/" + folder + "/" : "/";
+  }
+</script>
+</body>
+</html>

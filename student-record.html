@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Record Management System | Mariam Amin</title>
+  <meta name="description" content="Adds, shows, searches, updates and deletes student records, and saves them in a text file.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23211e2b'/%3E%3Ctext x='6' y='23' font-family='Arial' font-weight='bold' font-size='20' fill='%23b5a3ff'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">M.</span> MARIAM AMIN <span class="brand-dot" aria-hidden="true">●</span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#path">Career</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#projects" class="active-section" aria-current="true">Projects</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a href="../index.html#experience">Resume</a>
+      <a href="../index.html#journal">Journal</a>
+      <a href="../index.html#contact" class="nav-contact">Contact ↗</a>
+    </nav>
+  </header>
+
+  <main class="case" id="main">
+    <p><a class="text-link" href="../index.html#projects">← All projects</a></p>
+    <h1>Student Record Management System</h1>
+    <p>C++ console program with a browser demo · Completed, version 1</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#demo">Try the demo</a>
+      <a class="button secondary" href="#code">See the code</a>
+      <a class="button secondary" href="../code/student-record.cpp" download>Download student-record.cpp</a>
+    </div>
+
+    <section class="block" id="demo">
+      <h2>Try it here</h2>
+      <div class="demo">
+        <form id="studentForm" novalidate>
+          <label for="sid"><span>ID</span><input id="sid" name="id" inputmode="numeric"></label>
+          <label for="sname"><span>Name</span><input id="sname" name="name" autocomplete="off"></label>
+          <label for="ssem"><span>Semester (1-8)</span><input id="ssem" name="semester" type="number" min="1" max="8"></label>
+          <label for="sgpa"><span>GPA (0-4)</span><input id="sgpa" name="gpa" type="number" min="0" max="4" step="0.01"></label>
+          <button class="button primary" type="submit">Save student</button>
+        </form>
+        <p class="demo-message" id="studentMessage" role="status"></p>
+        <label for="studentSearch"><span>Search by ID or name</span><input id="studentSearch" type="search"></label>
+        <div class="table-box" tabindex="0" role="region" aria-label="Student records">
+          <table class="plain-table">
+            <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Semester</th><th scope="col">GPA</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+        <p>Sample records. Your changes stay in this browser only.</p>
+      </div>
+    </section>
+    <div class="block pair">
+      <section>
+        <h2>Overview</h2>
+        <p>A menu program that keeps an ID, name, semester and GPA for each student. The records are still there when the program is opened again.</p>
+      </section>
+      <section>
+        <h2>Problem</h2>
+        <p>Student details kept on paper are slow to search, and the same ID can be written twice by mistake.</p>
+        <p><b>Who it is for:</b> A student or a small office that keeps up to 50 records on one computer.</p>
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>Objectives and scope</h2>
+        <ul>
+          <li>Give every student a unique ID</li>
+          <li>Add, search, update and delete records</li>
+          <li>Refuse a wrong semester or GPA</li>
+          <li>Save the records in a file</li>
+        </ul>
+        <p><b>Scope:</b> One user and one text file. No login and no database.</p>
+      </section>
+      <section>
+        <h2>Tools</h2>
+        <p>C++ with a struct, an array, functions, loops and file handling. The browser demo uses HTML, CSS, JavaScript and localStorage.</p>
+        <p><b>Link to front-end work:</b> The browser demo is a small front-end app. It reads a form, checks it, shows a message, draws the table and remembers the records after a refresh.</p>
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>Each student is one <code>struct</code>, and all students are in one array.</li>
+          <li><code>findStudent</code> returns the position of an ID, or -1 if it is missing. Search, update and delete all use it.</li>
+          <li>To delete, the later records move one place back.</li>
+          <li><code>saveFile</code> writes one student on each line after every change.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Screenshot</h2>
+        <img src="../assets/student-record.png" width="800" height="560" alt="Program output: a student is added, a repeated ID is refused, and another student is updated">
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>Main features</h2>
+        <ul>
+          <li>Five menu options</li>
+          <li>Message for a repeated or missing ID</li>
+          <li>Old details stay if an update has wrong input</li>
+          <li>A browser version with add, search, edit and delete</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Challenge and solution</h2>
+        <p>After typing the ID, the program skipped the name. <code>cin</code> had left the Enter key behind, and <code>getline</code> read it as an empty name. <code>cin.ignore</code> removes the Enter key first.</p>
+      </section>
+    </div>
+    <section class="block" id="tests">
+      <h2>Testing</h2>
+      <table>
+        <thead><tr><th scope="col">What was tried</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Add ID 101 twice</th><td data-label="Output: ">Second one is refused</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Semester 9</th><td data-label="Output: ">Student is not added</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Search ID 999</th><td data-label="Output: ">“Student not found”</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Update, then view</th><td data-label="Output: ">New details are shown</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Delete ID 101</th><td data-label="Output: ">Record is removed</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Close and open again</th><td data-label="Output: ">Records are still there</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Type abc in the menu</th><td data-label="Output: ">Asks for a number</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: add, edit, search, delete</th><td data-label="Output: ">Table changes each time</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: semester 9</th><td data-label="Output: ">Error message, nothing saved</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: refresh the page</th><td data-label="Output: ">Records are still there</td><td data-label="Result: ">Pass</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="block pair">
+      <section>
+        <h2>Results and limitations</h2>
+        <p>The program meets all four objectives.</p>
+        <ul>
+          <li>Holds 50 students at most</li>
+          <li>Search works by ID only, not by name</li>
+          <li>Anyone can open the text file</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Lessons and next step</h2>
+        <p>One small function used in three places is easier to fix than the same loop written three times.</p>
+        <p><b>Next:</b> Add search by name to the C++ program, as the browser version already has.</p>
+      </section>
+    </div>
+    <section class="block" id="code">
+      <h2>Full code: student-record.cpp</h2>
+      <p>To run it, paste the code in Dev-C++, Code::Blocks or an online C++ compiler. In a terminal, use <code>g++ student-record.cpp -o student-record</code>.</p>
+      <pre class="code-box" tabindex="0" aria-label="Full code of student-record.cpp"><code>// Student Record Management System
+// Stores students in an array and saves them in students.txt
+
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Student {
+    int id;
+    int semester;
+    float gpa;
+    string name;
+};
+
+Student list[50];
+int total = 0;
+
+// Gives the position of a student, or -1 if the ID is not in the list
+int findStudent(int id) {
+    for (int i = 0; i &lt; total; i++) {
+        if (list[i].id == id) return i;
+    }
+    return -1;
+}
+
+void loadFile() {
+    ifstream file("students.txt");
+    while (total &lt; 50 &amp;&amp; file &gt;&gt; list[total].id &gt;&gt; list[total].semester &gt;&gt; list[total].gpa) {
+        file.ignore();                    // skip the space before the name
+        getline(file, list[total].name);
+        total++;
+    }
+}
+
+void saveFile() {
+    ofstream file("students.txt");
+    for (int i = 0; i &lt; total; i++) {
+        file &lt;&lt; list[i].id &lt;&lt; " " &lt;&lt; list[i].semester &lt;&lt; " "
+             &lt;&lt; list[i].gpa &lt;&lt; " " &lt;&lt; list[i].name &lt;&lt; endl;
+    }
+}
+
+// Used by both Add and Update
+void enterDetails(int i) {
+    cin.ignore(1000, '\n');               // remove the Enter key left by cin
+    cout &lt;&lt; "Name: ";
+    getline(cin, list[i].name);
+    cout &lt;&lt; "Semester (1-8): ";
+    cin &gt;&gt; list[i].semester;
+    cout &lt;&lt; "GPA (0-4): ";
+    cin &gt;&gt; list[i].gpa;
+}
+
+bool isValid(int i) {
+    return !cin.fail() &amp;&amp; list[i].name != ""
+        &amp;&amp; list[i].semester &gt;= 1 &amp;&amp; list[i].semester &lt;= 8
+        &amp;&amp; list[i].gpa &gt;= 0 &amp;&amp; list[i].gpa &lt;= 4;
+}
+
+void showStudent(int i) {
+    cout &lt;&lt; list[i].id &lt;&lt; " | " &lt;&lt; list[i].name &lt;&lt; " | Semester "
+         &lt;&lt; list[i].semester &lt;&lt; " | GPA " &lt;&lt; list[i].gpa &lt;&lt; endl;
+}
+
+int main() {
+    int choice = -1, id, i;
+    loadFile();
+
+    while (choice != 0) {
+        cout &lt;&lt; "\n--- STUDENT RECORDS ---\n";
+        cout &lt;&lt; "1 Add  2 View all  3 Search  4 Update  5 Delete  0 Exit\n";
+        cout &lt;&lt; "Choice: ";
+        cin &gt;&gt; choice;
+
+        if (cin.eof()) break;
+        if (cin.fail()) {                 // letters were typed
+            cin.clear();
+            cin.ignore(1000, '\n');
+            choice = -1;
+            cout &lt;&lt; "Please enter a number.\n";
+            continue;
+        }
+
+        if (choice == 2) {
+            if (total == 0) cout &lt;&lt; "No records yet.\n";
+            for (i = 0; i &lt; total; i++) showStudent(i);
+        }
+        else if (choice == 1 || (choice &gt;= 3 &amp;&amp; choice &lt;= 5)) {
+            cout &lt;&lt; "Student ID: ";
+            cin &gt;&gt; id;
+            if (cin.fail()) continue;     // the loop above shows the message
+            i = findStudent(id);
+
+            if (choice == 1) {
+                if (i != -1) cout &lt;&lt; "This ID already exists.\n";
+                else if (total == 50) cout &lt;&lt; "The list is full.\n";
+                else {
+                    list[total].id = id;
+                    enterDetails(total);
+                    if (isValid(total)) {
+                        total++;
+                        saveFile();
+                        cout &lt;&lt; "Student added.\n";
+                    }
+                    else cout &lt;&lt; "Wrong details. Student not added.\n";
+                }
+            }
+            else if (i == -1) cout &lt;&lt; "Student not found.\n";
+            else if (choice == 3) showStudent(i);
+            else if (choice == 4) {
+                Student old = list[i];    // keep a copy in case of wrong input
+                enterDetails(i);
+                if (isValid(i)) {
+                    saveFile();
+                    cout &lt;&lt; "Student updated.\n";
+                }
+                else {
+                    list[i] = old;
+                    cout &lt;&lt; "Wrong details. Nothing changed.\n";
+                }
+            }
+            else {
+                for (; i &lt; total - 1; i++) list[i] = list[i + 1];
+                total--;
+                saveFile();
+                cout &lt;&lt; "Student deleted.\n";
+            }
+        }
+        else if (choice != 0) cout &lt;&lt; "Choose a number from 0 to 5.\n";
+    }
+
+    cout &lt;&lt; "Goodbye!\n";
+    return 0;
+}
+</code></pre>
+      <details>
+        <summary>JavaScript code of the browser demo: student-demo.js</summary>
+        <pre class="code-box" tabindex="0" aria-label="Full code of student-demo.js"><code>// student-demo.js - Student Record system in the browser
+// Records are saved in this browser with localStorage.
+
+const studentForm = document.querySelector("#studentForm");
+const rows = document.querySelector("#studentRows");
+const searchBox = document.querySelector("#studentSearch");
+const messageBox = document.querySelector("#studentMessage");
+
+let students = [
+  { id: "101", name: "Student One", semester: 5, gpa: 3.5 },
+  { id: "102", name: "Student Two", semester: 3, gpa: 3.1 }
+];
+
+// Use the saved records if this visitor has some
+try {
+  const saved = localStorage.getItem("students");
+  if (saved !== null) students = JSON.parse(saved);
+} catch (error) {
+  // Saving is blocked in this browser. The demo still works without it.
+}
+
+function save() {
+  try {
+    localStorage.setItem("students", JSON.stringify(students));
+  } catch (error) {}
+}
+
+function addButton(cell, text, label, action) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "small-button";
+  button.textContent = text;
+  button.setAttribute("aria-label", text + " " + label);
+  button.addEventListener("click", action);
+  cell.append(button);
+}
+
+// Draws the table again after every change
+function showStudents() {
+  const word = searchBox.value.trim().toLowerCase();
+  rows.innerHTML = "";
+
+  for (const student of students) {
+    const matches = student.id.includes(word) || student.name.toLowerCase().includes(word);
+    if (!matches) continue;
+
+    const row = rows.insertRow();
+    row.insertCell().textContent = student.id;
+    row.insertCell().textContent = student.name;
+    row.insertCell().textContent = "Semester " + student.semester;
+    row.insertCell().textContent = "GPA " + student.gpa;
+    const buttons = row.insertCell();
+
+    addButton(buttons, "Edit", student.name, function () {
+      studentForm.elements.id.value = student.id;
+      studentForm.elements.name.value = student.name;
+      studentForm.elements.semester.value = student.semester;
+      studentForm.elements.gpa.value = student.gpa;
+      studentForm.elements.name.focus();
+      messageBox.textContent = "Change the details, then press Save student.";
+    });
+
+    addButton(buttons, "Delete", student.name, function () {
+      students = students.filter(function (other) { return other.id !== student.id; });
+      save();
+      showStudents();
+      messageBox.textContent = student.name + " was deleted.";
+    });
+  }
+
+  if (rows.rows.length === 0) {
+    rows.insertRow().insertCell().textContent = "No records found.";
+  }
+}
+
+// Returns an error message, or empty text if everything is correct
+function findMistake(student) {
+  if (!/^[0-9]+$/.test(student.id)) return "ID must be a number.";
+  if (student.name === "") return "Please enter a name.";
+  if (!(student.semester &gt;= 1 &amp;&amp; student.semester &lt;= 8)) return "Semester must be from 1 to 8.";
+  if (studentForm.elements.gpa.value === "" || student.gpa &lt; 0 || student.gpa &gt; 4) return "GPA must be from 0 to 4.";
+  return "";
+}
+
+studentForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const student = {
+    id: studentForm.elements.id.value.trim(),
+    name: studentForm.elements.name.value.trim(),
+    semester: Number(studentForm.elements.semester.value),
+    gpa: Number(studentForm.elements.gpa.value)
+  };
+
+  const mistake = findMistake(student);
+  if (mistake !== "") {
+    messageBox.textContent = mistake;
+    return;
+  }
+
+  // Same ID: update the old record. New ID: add it to the list.
+  const position = students.findIndex(function (other) { return other.id === student.id; });
+  if (position === -1) {
+    students.push(student);
+    messageBox.textContent = student.name + " was added.";
+  } else {
+    students[position] = student;
+    messageBox.textContent = student.name + " was updated.";
+  }
+
+  save();
+  studentForm.reset();
+  searchBox.value = "";
+  showStudents();
+});
+
+searchBox.addEventListener("input", showStudents);
+showStudents();
+</code></pre>
+      </details>
+    </section>
+    <div class="hero-actions">
+      <a class="button primary" href="library.html">Next: Library Management System</a>
+      <a class="button secondary" href="../index.html#projects">All projects</a>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="../index.html"><span class="brand-mark">M.</span> MARIAM AMIN</a>
+    <span>© 2026 Mariam Amin · <a class="text-link" href="../index.html#projects">Projects</a> · <a class="text-link" href="../assets/Mariam-Amin-Resume.pdf">Resume</a> · <a class="text-link" href="mailto:mariamamin529@gmail.com">Email</a></span>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+  <a id="backToTop" class="back-to-top" href="#home" aria-label="Back to top" hidden>↑</a>
+  <script src="../script.js"></script>
+  <script src="../student-demo.js"></script>
+</body>
+</html>
