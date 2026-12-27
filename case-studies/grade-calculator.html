@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz &amp; Grade Calculator | Mariam Amin</title>
+  <meta name="description" content="Adds the marks of up to ten subjects and shows the total, percentage and grade.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23211e2b'/%3E%3Ctext x='6' y='23' font-family='Arial' font-weight='bold' font-size='20' fill='%23b5a3ff'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">M.</span> MARIAM AMIN <span class="brand-dot" aria-hidden="true">●</span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#path">Career</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#projects" class="active-section" aria-current="true">Projects</a>
+      <a href="../index.html#roadmap">Roadmap</a>
+      <a href="../index.html#experience">Resume</a>
+      <a href="../index.html#journal">Journal</a>
+      <a href="../index.html#contact" class="nav-contact">Contact ↗</a>
+    </nav>
+  </header>
+
+  <main class="case" id="main">
+    <p><a class="text-link" href="../index.html#projects">← All projects</a></p>
+    <h1>Quiz &amp; Grade Calculator</h1>
+    <p>C++ console program with a browser demo · Completed, version 1</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#demo">Try the demo</a>
+      <a class="button secondary" href="#code">See the code</a>
+      <a class="button secondary" href="../code/grade-calculator.cpp" download>Download grade-calculator.cpp</a>
+    </div>
+
+    <section class="block" id="demo">
+      <h2>Try it here</h2>
+      <form class="demo" id="demoForm" novalidate>
+        <label for="marks"><span>Your marks</span><input id="marks" type="number" value="85"></label>
+        <label for="maximum"><span>Maximum marks</span><input id="maximum" type="number" value="100"></label>
+        <button class="button primary" type="submit">Find grade</button>
+        <p id="demoResult" role="status"></p>
+      </form>
+    </section>
+    <div class="block pair">
+      <section>
+        <h2>Overview</h2>
+        <p>The user enters the maximum and obtained marks for each subject. The program shows the total, percentage and grade.</p>
+      </section>
+      <section>
+        <h2>Problem</h2>
+        <p>Adding marks and working out a percentage by hand takes time, and small mistakes are easy to make.</p>
+        <p><b>Who it is for:</b> A student who wants to check a result quickly.</p>
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>Objectives and scope</h2>
+        <ul>
+          <li>Accept 1 to 10 subjects</li>
+          <li>Refuse marks above the maximum or below 0</li>
+          <li>Calculate the total and percentage</li>
+          <li>Choose the correct grade</li>
+        </ul>
+        <p><b>Scope:</b> One result at a time. The grade limits are examples, not the official UMT rules.</p>
+      </section>
+      <section>
+        <h2>Tools</h2>
+        <p>C++ with functions, a loop and if statements. The demo on this page uses HTML and JavaScript.</p>
+        <p><b>Link to front-end work:</b> The same rules are written again in JavaScript for the demo, so a visitor can use them without a compiler.</p>
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>A <code>for</code> loop runs once for each subject.</li>
+          <li><code>readNumber</code> keeps asking until the number is allowed.</li>
+          <li>The percentage is obtained marks divided by maximum marks, times 100.</li>
+          <li><code>findGrade</code> checks the highest grade first and stops at the first match.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Screenshot</h2>
+        <img src="../assets/grade-calculator.png" width="800" height="560" alt="Program output: marks of 120 out of 100 are refused, then the result shows 180 out of 200, 90 percent and grade A">
+      </section>
+    </div>
+    <div class="block pair">
+      <section>
+        <h2>Main features</h2>
+        <ul>
+          <li>Up to ten subjects</li>
+          <li>Asks again after wrong marks</li>
+          <li>A small demo that works in the browser</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Challenge and solution</h2>
+        <p>The order of the <code>if</code> statements matters. If 60 were checked first, 95% would also get a D. Starting from 90 gives every percentage the correct grade.</p>
+      </section>
+    </div>
+    <section class="block" id="tests">
+      <h2>Testing</h2>
+      <table>
+        <thead><tr><th scope="col">What was tried</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">90, 80, 70 and 60%</th><td data-label="Output: ">A, B, C and D</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">59.9%</th><td data-label="Output: ">F</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">0 and 100%</th><td data-label="Output: ">F and A</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Marks 120 out of 100</th><td data-label="Output: ">Asks again</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Marks -3</th><td data-label="Output: ">Asks again</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Type abc</th><td data-label="Output: ">Asks again</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: 85, 90 and 59.9</th><td data-label="Output: ">B, A and F</td><td data-label="Result: ">Pass</td></tr>
+          <tr><th scope="row">Browser demo: 120 out of 100</th><td data-label="Output: ">Error message</td><td data-label="Result: ">Pass</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="block pair">
+      <section>
+        <h2>Results and limitations</h2>
+        <p>The calculation and all grade limits are correct in the tests.</p>
+        <ul>
+          <li>Results are not saved</li>
+          <li>Subjects are numbered, not named</li>
+          <li>The browser demo checks one subject only</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Lessons and next step</h2>
+        <p>The exact limits, such as 60 and 59.9, are the most useful values to test.</p>
+        <p><b>Next:</b> Let the browser demo add several subjects.</p>
+      </section>
+    </div>
+    <section class="block" id="code">
+      <h2>Full code: grade-calculator.cpp</h2>
+      <p>To run it, paste the code in Dev-C++, Code::Blocks or an online C++ compiler. In a terminal, use <code>g++ grade-calculator.cpp -o grade-calculator</code>.</p>
+      <pre class="code-box" tabindex="0" aria-label="Full code of grade-calculator.cpp"><code>// Quiz and Grade Calculator
+// Adds the marks of some subjects and shows the percentage and grade
+
+#include &lt;iostream&gt;
+using namespace std;
+
+char findGrade(float percentage) {
+    if (percentage &gt;= 90) return 'A';
+    if (percentage &gt;= 80) return 'B';
+    if (percentage &gt;= 70) return 'C';
+    if (percentage &gt;= 60) return 'D';
+    return 'F';
+}
+
+// Keeps asking until the number is between low and high
+float readNumber(float low, float high) {
+    float number;
+    cin &gt;&gt; number;
+    while (cin.fail() || number &lt; low || number &gt; high) {
+        if (cin.eof()) return low;
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout &lt;&lt; "  Enter a number from " &lt;&lt; low &lt;&lt; " to " &lt;&lt; high &lt;&lt; ": ";
+        cin &gt;&gt; number;
+    }
+    return number;
+}
+
+int main() {
+    float obtained = 0, maximum = 0;
+
+    cout &lt;&lt; "--- GRADE CALCULATOR ---\n";
+    cout &lt;&lt; "How many subjects (1-10)? ";
+    int subjects = readNumber(1, 10);
+
+    for (int i = 1; i &lt;= subjects; i++) {
+        cout &lt;&lt; "\nSubject " &lt;&lt; i &lt;&lt; endl;
+        cout &lt;&lt; "Maximum marks: ";
+        float max = readNumber(1, 1000);
+        cout &lt;&lt; "Your marks: ";
+        float marks = readNumber(0, max);
+
+        maximum = maximum + max;
+        obtained = obtained + marks;
+    }
+
+    float percentage = obtained / maximum * 100;
+
+    cout &lt;&lt; "\nTotal: " &lt;&lt; obtained &lt;&lt; " out of " &lt;&lt; maximum &lt;&lt; endl;
+    cout &lt;&lt; "Percentage: " &lt;&lt; percentage &lt;&lt; "%" &lt;&lt; endl;
+    cout &lt;&lt; "Grade: " &lt;&lt; findGrade(percentage) &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+      <details>
+        <summary>JavaScript code of the browser demo: grade-demo.js</summary>
+        <pre class="code-box" tabindex="0" aria-label="Full code of grade-demo.js"><code>// grade-demo.js - the grade rules from grade-calculator.cpp, in JavaScript
+
+function findGrade(percentage) {
+  if (percentage &gt;= 90) return "A";
+  if (percentage &gt;= 80) return "B";
+  if (percentage &gt;= 70) return "C";
+  if (percentage &gt;= 60) return "D";
+  return "F";
+}
+
+document.querySelector("#demoForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const marksText = document.querySelector("#marks").value;
+  const maximumText = document.querySelector("#maximum").value;
+  const marks = Number(marksText);
+  const maximum = Number(maximumText);
+  const result = document.querySelector("#demoResult");
+
+  if (marksText === "" || maximumText === "" || maximum &lt;= 0 || marks &lt; 0 || marks &gt; maximum) {
+    result.textContent = "Marks must be between 0 and the maximum.";
+    return;
+  }
+
+  const percentage = marks / maximum * 100;
+  result.textContent = "Percentage: " + percentage.toFixed(2) + "%  Grade: " + findGrade(percentage);
+});
+</code></pre>
+      </details>
+    </section>
+    <div class="hero-actions">
+      <a class="button primary" href="student-record.html">Next: Student Record Management System</a>
+      <a class="button secondary" href="../index.html#projects">All projects</a>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="../index.html"><span class="brand-mark">M.</span> MARIAM AMIN</a>
+    <span>© 2026 Mariam Amin · <a class="text-link" href="../index.html#projects">Projects</a> · <a class="text-link" href="../assets/Mariam-Amin-Resume.pdf">Resume</a> · <a class="text-link" href="mailto:mariamamin529@gmail.com">Email</a></span>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+  <a id="backToTop" class="back-to-top" href="#home" aria-label="Back to top" hidden>↑</a>
+  <script src="../script.js"></script>
+  <script src="../grade-demo.js"></script>
+</body>
+</html>
